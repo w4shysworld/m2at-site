@@ -27,6 +27,7 @@ window.SITE = {
    --------------------------------------------------------- */
 
 window.PRODUCTS = [
+  {"slug": "cp-company-hooded-field-jacket-black-aw1999", "brand": "C.P. Company", "title": "Vintage C.P. Company hooded field jacket, black, AW1999", "price": 250, "size": "IT 46 (roomy)", "measurements": {"Pit to pit": "24\"", "Length": "31\""}, "condition": "Good used condition. Light wear on the edges of the rubber chest patch.", "description": "Autumn/Winter 1999 nylon field jacket with a fleece lining, drawcord hood, rubber C.P. patch and bellows pockets. Sportswear Company era, made in Italy.", "stripeLink": "", "sold": false, "images": 7},
   {
     slug: "cp-goggle-jacket-1992",
     brand: "C.P. Company",
