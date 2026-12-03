@@ -6,7 +6,7 @@
 window.SITE = {
   name: "Me to a Tee",
   email: "metoateeuk@gmail.com",
-  instagram: "https://www.instagram.com/metoatee/",  // CHANGE to your real Instagram link
+  instagram: "https://www.instagram.com/metoatee_bwd/",
   address: "50 Market Street, Darwen, BB3 1PS",
   hours: "Wednesday to Saturday, 11am to 5pm",
   shipping: "UK tracked delivery, £5. Free collection in store.", // CHANGE to your real postage
