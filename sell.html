@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell to us | Me to a Tee</title><meta name="description" content="Curated clothing and cultural artefacts in Darwen. Archive Stone Island, C.P. Company, Boneville and Massimo Osti pieces, vintage and terrace classics.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="icon" href="images/favicon.png"></head>
+<body data-page="sell"><header class="site-head" id="head"></header><main class="wrap">
+
+<section class="form-page">
+<div class="prose" style="padding-bottom:0">
+<p class="label">Sell or trade</p>
+<h1>Got something we'd like?</h1>
+<p>We buy, sell and trade, and we're always after pieces from Massimo Osti's repertoire: Stone Island, C.P. Company, Boneville, Massimo Osti Production. We also buy archive sportswear, terrace classics and interesting vintage. Fill this in with a few photos, including the labels, and we'll come back to you with an offer in cash or trade.</p>
+<p>Prefer to talk? Bring it into the shop, or send photos on <a class="ig-link" href="#">Instagram</a>.</p>
+</div>
+<form class="form" name="sell" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="thanks.html">
+  <input type="hidden" name="form-name" value="sell"><p hidden><label>Leave this empty <input name="bot-field"></label></p>
+  <div class="row"><label>Your name<input name="name" required autocomplete="name"></label>
+  <label>Email<input type="email" name="email" required autocomplete="email"></label></div>
+  <div class="row"><label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+  <label>Brand<input name="brand" required placeholder="e.g. Stone Island"></label></div>
+  <label>What is it?<textarea name="item" rows="4" required placeholder="The piece, colour, roughly when it's from, any tags or Certilogo"></textarea></label>
+  <div class="row"><label>Size<input name="size"></label>
+  <label>Condition<select name="condition"><option>Deadstock / new with tags</option><option>Excellent</option><option>Good, some wear</option><option>Worn, has faults</option></select></label></div>
+  <div class="row"><label>What are you after?<select name="preference"><option>Cash</option><option>Trade</option><option>Either, make me an offer</option></select></label>
+  <label>Asking price (optional)<input name="asking" placeholder="£"></label></div>
+  <label>Photos (front, back, labels, any faults)<input type="file" name="photos" accept="image/*" multiple></label>
+  <button class="btn" type="submit">Send to us</button>
+  <p class="form-note" role="status"></p>
+</form>
+</section>
+</main><footer class="site-foot" id="foot"></footer>
+<script src="products.js"></script><script src="posts.js"></script><script src="app.js"></script></body></html>
