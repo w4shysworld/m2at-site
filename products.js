@@ -27,7 +27,7 @@ window.SITE = {
    --------------------------------------------------------- */
 
 window.PRODUCTS = [
-  {"slug": "cp-company-hooded-field-jacket-black-aw1999", "brand": "C.P. Company", "title": "Vintage C.P. Company hooded field jacket, black, AW1999", "price": 500, "size": "IT 46 (roomy)", "measurements": {"Pit to pit": "24\"", "Length": "31\""}, "condition": "Good used condition. Light wear on the edges of the rubber chest patch.", "description": "Autumn/Winter 1999 nylon field jacket with a fleece lining, drawcord hood, rubber C.P. patch and bellows pockets. Sportswear Company era, made in Italy.", "stripeLink": "https://buy.stripe.com/bJeeVc9xK3n93EV5z58ww0A", "sold": false, "images": 7},
+  {"slug": "cp-company-hooded-field-jacket-black-aw1999", "brand": "C.P. Company", "title": "Vintage C.P. Company Urban Protection hooded field jacket, black, AW1999", "price": 500, "size": "IT 46 (roomy)", "measurements": {"Pit to pit": "24\"", "Length": "31\""}, "condition": "Good used condition. Light wear on the edges of the rubber chest patch.", "description": "From Moreno Ferrari's original Urban Protection range, Autumn/Winter 1999. Fleece-lined nylon field jacket with a drawcord hood, rubber C.P. patch and bellows pockets. Made in Italy.", "stripeLink": "https://buy.stripe.com/bJeeVc9xK3n93EV5z58ww0A", "sold": false, "images": 7},
   {
     slug: "cp-goggle-jacket-1992",
     brand: "C.P. Company",
