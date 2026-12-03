@@ -5,7 +5,7 @@
 
 window.SITE = {
   name: "Me to a Tee",
-  email: "hello@m2at.co.uk",                         // CHANGE to your real email
+  email: "metoateeuk@gmail.com",
   instagram: "https://www.instagram.com/metoatee/",  // CHANGE to your real Instagram link
   address: "50 Market Street, Darwen, BB3 1PS",
   hours: "Wednesday to Saturday, 11am to 5pm",
