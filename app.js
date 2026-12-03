@@ -115,7 +115,7 @@
         ${buy} <a class="btn ghost" href="${S.instagram}">DM us</a>
         <p class="desc">${esc(p.description)}</p>
         <dl class="spec"><div><dt>Size</dt><dd>${esc(p.size)}</dd></div>${meas}</dl>
-        <p class="note">Measurements are approximate, taken by hand with the garment laid flat, so allow for a little variation.</p>
+        ${meas ? `<p class="note">Measurements are approximate, taken by hand with the garment laid flat, so allow for a little variation.</p>` : ""}
         <p class="cond">${esc(p.condition)}</p>
         <p class="small">${esc(S.shipping)} See <a href="policies.html">delivery &amp; returns</a>.</p></div>`;
     $("#product").addEventListener("click", (e) => {
