@@ -151,8 +151,8 @@
     }
   }
 
-  // forms are sent through Web3Forms on the live site. Anywhere else (a preview), show a note instead of sending
-  const live = /(^|\.)m2at\.co\.uk$|\.netlify\.app$|\.pages\.dev$/.test(location.hostname);
+  // forms are handled by Netlify on the live site. Anywhere else (a preview), show a note instead of sending
+  const live = /(^|\.)m2at\.co\.uk$|\.netlify\.app$/.test(location.hostname);
   document.querySelectorAll("form.form").forEach((f) => f.addEventListener("submit", (e) => {
     if (live) return;
     e.preventDefault();

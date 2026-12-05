@@ -13,12 +13,8 @@
 <p>We buy, sell and trade, and we're always after pieces from Massimo Osti's repertoire: Stone Island, C.P. Company, Boneville, Massimo Osti Production. We also buy archive sportswear, terrace classics and interesting vintage. Fill this in with a few photos, including the labels, and we'll come back to you with an offer in cash or trade.</p>
 <p>Prefer to talk? Bring it into the shop, or send photos on <a class="ig-link" href="#">Instagram</a>.</p>
 </div>
-<form class="form" name="sell" method="POST" action="https://api.web3forms.com/submit">
-  <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
-  <input type="hidden" name="subject" value="New sell offer from m2at.co.uk">
-  <input type="hidden" name="from_name" value="Me to a Tee website">
-  <input type="hidden" name="redirect" value="https://m2at.co.uk/thanks.html">
-  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+<form class="form" name="sell" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="thanks.html">
+  <input type="hidden" name="form-name" value="sell"><p hidden><label>Leave this empty <input name="bot-field"></label></p>
   <div class="row"><label>Your name<input name="name" required autocomplete="name"></label>
   <label>Email<input type="email" name="email" required autocomplete="email"></label></div>
   <div class="row"><label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
@@ -28,7 +24,7 @@
   <label>Condition<select name="condition"><option>Deadstock / new with tags</option><option>Excellent</option><option>Good, some wear</option><option>Worn, has faults</option></select></label></div>
   <div class="row"><label>What are you after?<select name="preference"><option>Cash</option><option>Trade</option><option>Either, make me an offer</option></select></label>
   <label>Asking price (optional)<input name="asking" placeholder="£"></label></div>
-  <p class="small">Once you've sent this, we'll reply by email. Then send photos of the front, back, labels and any faults, by email or on <a class="ig-link" href="#">Instagram</a>.</p>
+  <label>Photos (front, back, labels, any faults)<input type="file" name="photos" accept="image/*" multiple></label>
   <button class="btn" type="submit">Send to us</button>
   <p class="form-note" role="status"></p>
 </form>
