@@ -1,0 +1,11 @@
+# Old Shopify addresses -> the new site
+# (Only used when no real page exists at that address.)
+
+/products/*        /shop.html            301
+/collections/*     /shop.html            301
+/collections       /shop.html            301
+/cart              /shop.html            301
+/search            /shop.html            301
+/pages/contact     /about.html#visit     301
+/pages/*           /about.html           301
+/policies/*        /policies.html        301
