@@ -60,3 +60,9 @@ Open `posts.js`, copy a post block to the top, and change the title, date, photo
 - `styles.css` look and feel · `app.js` makes it work (no need to edit)
 
 Preview on your Mac: in Terminal, `cd` into this folder and run `python3 -m http.server`, then open http://localhost:8000
+
+## 8. Google and link previews (automatic)
+Each time the site publishes, Netlify runs `scripts/build-seo.js`. It reads products.js and makes a page for every product (`m2at.co.uk/item/<slug>`), a `sitemap.xml` for Google, link previews with the item photo for when links are shared, and your shop's address and hours for Google. You don't need to do anything. Just keep products.js up to date.
+- If your opening hours change, update both `hours` and `openingHours` in products.js.
+- Paste your Google Maps / business profile link into `googleProfile` in products.js.
+- Don't run the script yourself or commit the `item/` folder or `sitemap.xml`. Netlify makes them fresh every time.

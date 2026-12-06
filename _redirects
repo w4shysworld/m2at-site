@@ -1,3 +1,6 @@
+# Old product links (product.html?item=...) -> each product's own page
+/product.html  item=:item  /item/:item  301!
+
 # Old Shopify addresses -> the new site
 # (Only used when no real page exists at that address.)
 
@@ -9,3 +12,6 @@
 /pages/contact     /about.html#visit     301
 /pages/*           /about.html           301
 /policies/*        /policies.html        301
+
+# A product page that no longer exists -> the shop
+/item/*            /shop.html            301

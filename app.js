@@ -15,7 +15,10 @@
   if ($("#foot")) $("#foot").innerHTML = `<div class="wrap"><div><a href="${S.instagram}">Instagram</a><a href="mailto:${S.email}">Email</a><a href="shop.html?view=sold#sold">Archive</a><a href="policies.html">Delivery &amp; returns</a></div>
     <p class="label">${esc(S.address)} · ${esc(S.hours)}</p></div>`;
 
-  const card = (p) => `<a class="card" href="product.html?item=${p.slug}#${p.slug}">
+  // on the live site each product has its own page (made by scripts/build-seo.js); in a preview use product.html
+  const onLive = /(^|\.)m2at\.co\.uk$|\.netlify\.app$/.test(location.hostname);
+  const itemLink = (slug) => (onLive ? `/item/${slug}` : `product.html?item=${slug}#${slug}`);
+  const card = (p) => `<a class="card" href="${itemLink(p.slug)}">
       <div class="img"><img src="${img(p)}" alt="${esc(p.title)}" loading="lazy">${p.sold ? '<span class="tag sold">Sold</span>' : ""}</div>
       <p class="label brand">${esc(p.brand)}</p><p class="name">${esc(p.title.split(",")[0])}</p>
       <p class="price">${p.sold ? "Sold" : money(p.price)}</p></a>`;
@@ -96,10 +99,10 @@
 
   // product
   if (page === "product") {
-    const p = P.find((x) => x.slug === (new URLSearchParams(location.search).get("item") || location.hash.slice(1)));
+    const p = P.find((x) => x.slug === (document.body.dataset.slug || new URLSearchParams(location.search).get("item") || location.hash.slice(1)));
     if (!p) { $("#product").innerHTML = `<p>That piece can't be found. <a href="shop.html">Back to the shop</a>.</p>`; return; }
     document.title = p.title.split(",")[0] + " | Me to a Tee";
-    const n = p.images || 1;
+    const n = Array.isArray(p.images) ? p.images.length : p.images || 1; // images can be a number or a list of photos
     const meas = Object.entries(p.measurements || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
     const subject = encodeURIComponent("Enquiry: " + p.title.split(",")[0]);
     const buy = p.sold

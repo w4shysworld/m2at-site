@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /order.html
+Disallow: /thanks.html
+
+Sitemap: https://m2at.co.uk/sitemap.xml

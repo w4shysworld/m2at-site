@@ -1,0 +1,5 @@
+# Netlify settings. The build step only adds SEO extras (product pages,
+# sitemap, link previews); the site itself is still the files in this folder.
+[build]
+  publish = "."
+  command = "node scripts/build-seo.js"
