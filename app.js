@@ -17,9 +17,26 @@
   let page = document.body.dataset.page;
   const wantSold = new URLSearchParams(location.search).get("view") === "sold" || location.hash === "#sold";
   
+  // basket: a list of product slugs kept in this browser. Switched on by SITE.basket,
+  // or for testing in one browser with ?basket=on (and off again with ?basket=off)
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
+  };
+  const flag = new URLSearchParams(location.search).get("basket");
+  if (flag === "on" || flag === "off") store.set("m2at-basket-test", flag === "on" ? "1" : null);
+  const basketOn = !!S.basket || store.get("m2at-basket-test") === "1";
+  let basket = [];
+  try { basket = JSON.parse(store.get("m2at-basket") || "[]"); } catch (e) {}
+  basket = basket.filter((s) => P.some((p) => p.slug === s && !p.sold && p.stripeLink)); // drop anything sold or removed
+  const saveBasket = () => { store.set("m2at-basket", JSON.stringify(basket)); const c = $("#basket-count"); if (c) c.textContent = basket.length ? ` (${basket.length})` : ""; };
+  if (page === "order" && new URLSearchParams(location.search).get("basket") === "paid") basket = [];
+  saveBasket();
+
   const nav = [["shop", "shop.html", "Shop"], ["sell", "sell.html", "Sell"], ["about", "about.html", "About"], ["blog", "blog.html", "Blog"]];
+  if (basketOn) nav.push(["basket", "basket.html", "Basket"]);
   if ($("#head")) $("#head").innerHTML = `<div class="wrap"><a class="logo" href="index.html"><img src="images/logo-mark.png" alt="Me to a Tee"><span>Vintage clothing · Darwen</span></a>
-    <nav class="nav">${nav.map(([k, h, t]) => `<a href="${h}"${k === page || (k === "blog" && page === "post") ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div>`;
+    <nav class="nav">${nav.map(([k, h, t]) => `<a href="${h}"${k === page || (k === "blog" && page === "post") ? ' aria-current="page"' : ""}>${t}${k === "basket" ? `<span id="basket-count">${basket.length ? ` (${basket.length})` : ""}</span>` : ""}</a>`).join("")}</nav></div>`;
   if ($("#foot")) $("#foot").innerHTML = `<div class="wrap"><div><a href="${S.instagram}">Instagram</a><a href="mailto:${S.email}">Email</a><a href="shop.html?view=sold#sold">Archive</a><a href="policies.html">Delivery &amp; returns</a></div>
     <p class="label">${esc(S.address)} · ${esc(S.hours)}</p></div>`;
 
@@ -93,15 +110,16 @@
       $("#title").textContent = view === "sold" ? "Archive" : "Shop";
       $("#filters").innerHTML =
         ["available", "sold"].map((v) => `<button data-v="${v}" class="${v === view ? "on" : ""}">${v === "sold" ? "Sold archive" : "Available"}</button>`).join("") +
-        brands.map((b) => `<button data-b="${esc(b)}" class="${b === brand ? "on" : ""}">${esc(b)}</button>`).join("");
+        `<label class="brand-pick"><span class="label">Brand</span><select id="brand">${brands.map((b) => `<option${b === brand ? " selected" : ""}>${esc(b)}</option>`).join("")}</select></label>`;
       const list = P.filter((p) => (view === "sold" ? p.sold : !p.sold) && (brand === "All" || p.brand === brand));
       $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p>Nothing here right now. New pieces go up most weeks, follow along on <a href="${S.instagram}">Instagram</a>.</p>`;
       $("#count").textContent = list.length + (list.length === 1 ? " piece" : " pieces");
     };
     $("#filters").addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.v) view = b.dataset.v; if (b.dataset.b) brand = b.dataset.b; draw();
+      if (b.dataset.v) view = b.dataset.v; draw();
     });
+    $("#filters").addEventListener("change", (e) => { if (e.target.id === "brand") { brand = e.target.value; draw(); } });
     draw();
   }
 
@@ -115,7 +133,9 @@
     const subject = encodeURIComponent("Enquiry: " + p.title.split(",")[0]);
     const buy = p.sold
       ? `<a class="btn" aria-disabled="true">Sold</a>`
-      : p.stripeLink
+      : p.stripeLink && basketOn
+        ? `<button class="btn" id="add">${basket.includes(p.slug) ? "In your basket · view" : `Add to basket · ${money(p.price)}`}</button> <a class="btn ghost" href="${p.stripeLink}">Buy now</a>`
+        : p.stripeLink
         ? `<a class="btn" href="${p.stripeLink}">Buy now · ${money(p.price)}</a>`
         : `<a class="btn" href="mailto:${S.email}?subject=${subject}">Enquire to buy</a>`;
     $("#product").innerHTML = `
@@ -130,10 +150,47 @@
         <p class="cond">${esc(p.condition)}</p>
         <p class="small">${esc(S.shipping)} See <a href="policies.html">delivery &amp; returns</a>.</p></div>`;
     $("#product").addEventListener("click", (e) => {
+      if (e.target.closest("#add")) {
+        if (!basket.includes(p.slug)) { basket.push(p.slug); saveBasket(); e.target.closest("#add").textContent = "In your basket · view"; }
+        else location.href = "/basket.html";
+        return;
+      }
       const b = e.target.closest(".thumbs button"); if (!b) return;
       $("#main").src = img(p, b.dataset.i);
       document.querySelectorAll(".thumbs button").forEach((x) => x.classList.toggle("on", x === b));
     });
+  }
+
+  // basket page
+  if (page === "basket") {
+    const draw = (msg = "") => {
+      const items = basket.map((s) => P.find((p) => p.slug === s)).filter(Boolean);
+      const sub = items.reduce((n, p) => n + p.price, 0);
+      $("#basket").innerHTML = !basketOn ? `<p>Online basket coming soon. For now, use <b>Buy now</b> on each piece. <a href="shop.html">Back to the shop</a>.</p>`
+        : !items.length ? `<p>Your basket is empty. <a href="shop.html">Have a look in the shop</a>.</p>${msg ? `<p class="form-note">${esc(msg)}</p>` : ""}`
+        : `<ul class="basket-list">${items.map((p) => `<li><a href="${itemLink(p.slug)}"><img src="${img(p)}" alt=""></a>
+            <div><p class="label">${esc(p.brand)}</p><a class="name" href="${itemLink(p.slug)}">${esc(p.title.split(",")[0])}</a><p class="small">Size ${esc(p.size)}</p></div>
+            <div class="end"><p class="price">${money(p.price)}</p><button class="link" data-rm="${p.slug}">Remove</button></div></li>`).join("")}</ul>
+          <div class="basket-total"><div><span>Subtotal</span><span>${money(sub)}</span></div>
+            <div><span>Delivery</span><span>£5 UK tracked, or free collection in store. Chosen at checkout.</span></div></div>
+          ${msg ? `<p class="form-note">${esc(msg)}</p>` : ""}
+          <button class="btn" id="checkout">Checkout · ${money(sub)} + delivery</button>
+          <p class="small">One-off pieces aren't reserved until you've paid. See <a href="policies.html">delivery &amp; returns</a>.</p>`;
+    };
+    $("#basket").addEventListener("click", async (e) => {
+      const rm = e.target.closest("[data-rm]");
+      if (rm) { basket = basket.filter((s) => s !== rm.dataset.rm); saveBasket(); draw(); return; }
+      const go = e.target.closest("#checkout"); if (!go) return;
+      go.disabled = true; go.textContent = "Opening secure checkout…";
+      try {
+        const res = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: basket }) });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.url) { location.href = data.url; return; }
+        if (data.gone) { basket = basket.filter((s) => !data.gone.includes(s)); saveBasket(); }
+        draw((data.error || "Checkout isn't working right now.") + (data.gone ? " We've taken them out of your basket." : ""));
+      } catch (err) { draw("Couldn't reach checkout. Check your connection and try again."); }
+    });
+    draw();
   }
 
   // links to Instagram written into pages
