@@ -12,6 +12,7 @@ window.SITE = {
   openingHours: "We-Sa 11:00-17:00",   // the same hours for Google: days We Th Fr Sa, 24-hour times. Update with the line above
   googleProfile: "",                     // paste your Google Maps / business profile link here
   shipping: "UK tracked delivery, £5. Free collection in store.", // CHANGE to your real postage
+  basket: false,   // true turns on the shopping basket for everyone. Test first in your own browser with m2at.co.uk/shop.html?basket=on
   homeImage: "images/products/cp-goggle-jacket-1992/1.jpg"  // the big home page photo. Swap for a lifestyle or shop photo, e.g. "images/home.jpg"
 };
 

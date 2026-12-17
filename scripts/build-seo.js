@@ -140,7 +140,7 @@ for (const f of pages) {
   let add = social({ title: title.replace(/&amp;/g, "&"), description: description.replace(/&amp;/g, "&"), url, image: DEFAULT_IMAGE });
   if (f in listed) add = `\n<link rel="canonical" href="${url}">` + add;
   if (f === "index.html" || f === "about.html") add += `\n<script type="application/ld+json">${json(business)}</script>`;
-  if (["order.html", "thanks.html", "product.html"].includes(f)) add += `\n<meta name="robots" content="noindex">`;
+  if (["order.html", "thanks.html", "product.html", "basket.html"].includes(f)) add += `\n<meta name="robots" content="noindex">`;
   write(f, html.replace("</head>", add + "\n</head>"));
 }
 

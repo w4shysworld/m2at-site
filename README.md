@@ -66,3 +66,12 @@ Each time the site publishes, Netlify runs `scripts/build-seo.js`. It reads prod
 - If your opening hours change, update both `hours` and `openingHours` in products.js.
 - Paste your Google Maps / business profile link into `googleProfile` in products.js.
 - Don't run the script yourself or commit the `item/` folder or `sitemap.xml`. Netlify makes them fresh every time.
+
+## 9. Basket (buy several pieces in one checkout)
+Shoppers can add pieces to a basket and pay for them together in one Stripe checkout, with one delivery charge (£5 tracked) or free collection in store. Each piece's own **Buy now** link still works as before.
+- It's switched off for everyone until `basket: true` in products.js. To try it in just your own browser first, open `m2at.co.uk/shop.html?basket=on` (and `?basket=off` to hide it again).
+- Prices come from products.js on the live site, so keep a piece's price there and on its Stripe link the same.
+- A piece is only for sale in the basket while its own Stripe payment link is **active**. When a basket order is paid, the site switches those pieces' links off automatically, so they can't sell twice. Still set `sold: true` as usual so they move to the Archive.
+- Basket orders appear in Stripe under **Payments** like any other sale, with the pieces listed and the delivery choice.
+- It needs two settings in Netlify (Project configuration → Environment variables): `STRIPE_SECRET_KEY` (a Stripe restricted key with **Write** access to Checkout Sessions, Payment Links, Products and Prices) and `STRIPE_WEBHOOK_SECRET`. New settings only take effect after the next publish.
+- The code is in `netlify/functions/` (checkout.mjs and stripe-webhook.mjs). No need to edit it.
