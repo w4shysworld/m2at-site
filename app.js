@@ -5,6 +5,14 @@
   const money = (n) => "£" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: n % 1 ? 2 : 0 });
   const img = (p, i = 1) => `images/products/${p.slug}/${i}.jpg`;
 
+  // announcement strip across the top of every page (set in products.js)
+  if (S.banner && (!S.bannerUntil || new Date() <= new Date(S.bannerUntil + "T23:59:59"))) {
+    const b = document.createElement("div");
+    b.className = "announce";
+    b.textContent = S.banner;
+    document.body.prepend(b);
+  }
+
   // shared header + footer
   let page = document.body.dataset.page;
   const wantSold = new URLSearchParams(location.search).get("view") === "sold" || location.hash === "#sold";

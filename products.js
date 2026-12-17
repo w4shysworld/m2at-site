@@ -12,7 +12,9 @@ window.SITE = {
   openingHours: "We-Sa 11:00-17:00",   // the same hours for Google: days We Th Fr Sa, 24-hour times. Update with the line above
   googleProfile: "",                     // paste your Google Maps / business profile link here
   shipping: "UK tracked delivery, £5. Free collection in store.", // CHANGE to your real postage
-  homeImage: "images/products/cp-goggle-jacket-1992/1.jpg"  // the big home page photo. Swap for a lifestyle or shop photo, e.g. "images/home.jpg"
+  homeImage: "images/products/cp-goggle-jacket-1992/1.jpg",  // the big home page photo. Swap for a lifestyle or shop photo, e.g. "images/home.jpg"
+  banner: "Taking orders for Christmas until 19 December",  // strip across the top of every page. Set to "" to turn it off
+  bannerUntil: "2026-12-19"  // the banner hides itself after this date
 };
 
 /* ---------------------------------------------------------

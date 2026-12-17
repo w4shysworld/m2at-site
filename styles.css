@@ -13,6 +13,10 @@ a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 .label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
+/* announcement strip */
+.announce{width:100%;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:9px 16px;line-height:1.4;text-wrap:balance}
+body.splash .announce{background:rgba(0,0,0,.55)}
+
 /* header */
 .site-head{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:10}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
