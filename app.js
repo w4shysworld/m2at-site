@@ -299,9 +299,51 @@
   }
 
   // forms are handled by Netlify on the live site. Anywhere else (a preview), show a note instead of sending
-  document.querySelectorAll("form.form").forEach((f) => f.addEventListener("submit", (e) => {
-    if (onLive) return;
+  // Netlify turns away anything over about 8 MB in one go, and a few phone photos are more than that,
+  // so photos are shrunk in the browser first (to 1600px, roughly 300 KB each) and sent in the background.
+  const MAX_BYTES = 7.5 * 1024 * 1024, MAX_PHOTOS = 8;
+  const shrink = (file) => new Promise((done) => {
+    if (!/^image\//.test(file.type) || file.type === "image/gif") return done(file);
+    const url = URL.createObjectURL(file), pic = new Image();
+    pic.onload = () => {
+      const s = Math.min(1, 1600 / Math.max(pic.naturalWidth, pic.naturalHeight));
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(pic.naturalWidth * s); cv.height = Math.round(pic.naturalHeight * s);
+      cv.getContext("2d").drawImage(pic, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      cv.toBlob((b) => done(b && b.size < file.size ? new File([b], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file), "image/jpeg", 0.8);
+    };
+    pic.onerror = () => { URL.revokeObjectURL(url); done(file); }; // a format this browser can't read: send it as it is
+    pic.src = url;
+  });
+  document.querySelectorAll("form.form").forEach((f) => f.addEventListener("submit", async (e) => {
     e.preventDefault();
-    f.querySelector(".form-note").textContent = "This is a preview, so nothing was sent. On the live site this form sends straight to you.";
+    const note = f.querySelector(".form-note"), btn = f.querySelector('button[type="submit"]');
+    if (!onLive) { note.textContent = "This is a preview, so nothing was sent. On the live site this form sends straight to you."; return; }
+    const data = new FormData(f), input = f.querySelector('input[type="file"]');
+    const label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+    note.textContent = "";
+    try {
+      if (input && input.files.length) {
+        data.delete(input.name);
+        const files = [...input.files].slice(0, MAX_PHOTOS);
+        if (input.files.length > MAX_PHOTOS) note.textContent = `Only the first ${MAX_PHOTOS} photos will be sent.`;
+        if (btn) btn.textContent = "Preparing photos…";
+        let total = 0;
+        for (const file of files) {
+          const small = await shrink(file);
+          if (total + small.size > MAX_BYTES) { note.textContent = "Some photos were too large to send, so we've sent the rest. You can send more on Instagram."; continue; }
+          total += small.size; data.append(input.name, small, small.name);
+        }
+        if (btn) btn.textContent = "Sending…";
+      }
+      const res = await fetch("/", { method: "POST", body: data });
+      if (!res.ok) throw new Error(res.status);
+      location.href = f.getAttribute("action") || "thanks.html";
+    } catch (err) {
+      note.textContent = `That didn't send. Please try again with fewer photos, or send them to us on Instagram or by email (${S.email}).`;
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+    }
   }));
 })();
