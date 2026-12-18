@@ -65,7 +65,8 @@ Preview on your Mac: in Terminal, `cd` into this folder and run `python3 -m http
 Each time the site publishes, Netlify runs `scripts/build-seo.js`. It reads products.js and makes a page for every product (`m2at.co.uk/item/<slug>`), a `sitemap.xml` for Google, link previews with the item photo for when links are shared, and your shop's address and hours for Google. You don't need to do anything. Just keep products.js up to date.
 - If your opening hours change, update both `hours` and `openingHours` in products.js.
 - Paste your Google Maps / business profile link into `googleProfile` in products.js.
-- Don't run the script yourself or commit the `item/` folder or `sitemap.xml`. Netlify makes them fresh every time.
+It also makes a page for every brand with two or more pieces for sale (`m2at.co.uk/brand/stone-island`, `/brand/c-p-company`…) and a page for every blog post (`m2at.co.uk/post/<slug>`). These are the pages people find when they search "vintage Stone Island" and similar. The short introduction on each brand page is in `scripts/build-seo.js` under `BRAND_INTROS`.
+- Don't run the script yourself or commit the `item/`, `brand/` or `post/` folders or `sitemap.xml`. Netlify makes them fresh every time.
 
 ## 9. Basket (buy several pieces in one checkout)
 Shoppers can add pieces to a basket and pay for them together in one Stripe checkout, with one delivery charge (£5 tracked) or free collection in store. Each piece's own **Buy now** link still works as before.
@@ -75,3 +76,9 @@ Shoppers can add pieces to a basket and pay for them together in one Stripe chec
 - Basket orders appear in Stripe under **Payments** like any other sale, with the pieces listed and the delivery choice.
 - It needs two settings in Netlify (Project configuration → Environment variables): `STRIPE_SECRET_KEY` (a Stripe restricted key with **Write** access to Checkout Sessions, Payment Links, Products and Prices) and `STRIPE_WEBHOOK_SECRET`. New settings only take effect after the next publish.
 - The code is in `netlify/functions/` (checkout.mjs and stripe-webhook.mjs). No need to edit it.
+
+## 10. Email sign-up
+Every page has a sign-up box in the footer ("Get an email when new pieces go up"). Sign-ups land in Netlify under **Forms** as `newsletter`. You can download them as a spreadsheet there, and add an email notification so you see each one. Form submissions don't use Netlify credits. When you want to email the list, paste the addresses into Gmail as BCC, or import them into a free mailing tool such as Mailchimp or Kit.
+
+## 11. Photos load faster on the live site
+On m2at.co.uk the shop and product pages ask Netlify for smaller copies of your photos (Netlify's image CDN), so phones don't download full-size originals. You don't need to do anything: keep adding photos as `1.jpg`, `2.jpg`… under 1500px wide as before.
