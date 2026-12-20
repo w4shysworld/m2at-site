@@ -77,8 +77,7 @@
     if (hero) bitmap($("#splash-bg"), hero);
     $("#splash-foot").textContent = S.address + " · " + S.hours;
     const nw = $("#splash-new");
-    if (nw && live.length) nw.innerHTML = `<a class="label" href="shop.html">New in · ${live.length} pieces →</a>
-      <div>${live.slice(0, 4).map((p) => `<a href="${itemLink(p.slug)}" title="${esc(p.title)}"><img src="${sized(img(p), 200)}" alt="${esc(p.title)}" width="200" height="250"></a>`).join("")}</div>`;
+    if (nw && live.length) nw.innerHTML = `<div>${live.slice(0, 4).map((p) => `<a href="${itemLink(p.slug)}" title="${esc(p.title)}"><img src="${sized(img(p), 200)}" alt="${esc(p.title)}" width="200" height="250"></a>`).join("")}</div>`;
   }
 
 
