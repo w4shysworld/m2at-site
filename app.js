@@ -68,7 +68,7 @@
   const itemLink = (slug) => (onLive ? `/item/${slug}` : `product.html?item=${slug}#${slug}`);
   const card = (p) => `<a class="card" href="${itemLink(p.slug)}">
       <div class="img"><img src="${sized(img(p), 600)}" alt="${esc(p.title)}" loading="lazy" width="600" height="750">${p.sold ? '<span class="tag sold">Sold</span>' : ""}</div>
-      <p class="label brand">${esc(p.brand)}</p><p class="name">${esc(p.title.split(",")[0])}</p>
+      <p class="label brand">${esc(p.brand)}</p><p class="name">${esc(p.title)}</p>
       <p class="price">${p.sold ? "Sold" : money(p.price)}${p.size ? `<span class="size">${esc(p.size)}</span>` : ""}</p></a>`;
 
   // home
@@ -178,10 +178,10 @@
   if (page === "product") {
     const p = P.find((x) => x.slug === (document.body.dataset.slug || new URLSearchParams(location.search).get("item") || location.hash.slice(1)));
     if (!p) { $("#product").innerHTML = `<p>That piece can't be found. <a href="shop.html">Back to the shop</a>.</p>`; return; }
-    document.title = p.title.split(",")[0] + " | Me to a Tee";
+    document.title = p.title + " | Me to a Tee";
     const n = Array.isArray(p.images) ? p.images.length : p.images || 1; // images can be a number or a list of photos
     const meas = Object.entries(p.measurements || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-    const subject = encodeURIComponent("Enquiry: " + p.title.split(",")[0]);
+    const subject = encodeURIComponent("Enquiry: " + p.title);
     const buyHref = p.stripeLink || `mailto:${S.email}?subject=${subject}`;
     const buy = p.sold
       ? `<a class="btn" aria-disabled="true">Sold</a>`
@@ -200,7 +200,7 @@
         ${n > 1 ? `<p class="count label" id="slide-count" aria-hidden="true">1 / ${n}</p><div class="thumbs">${shots.map((s, i) => `<button class="${i ? "" : "on"}" data-i="${i}" aria-label="Show photo ${i + 1}"><img src="${sized(s, 200)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}</div>
       <div class="info"><p class="label"><a href="${brandLink(p.brand)}">${esc(p.brand)}</a></p><h1>${esc(p.title)}</h1>
         <p class="price">${p.sold ? "Sold" : money(p.price)}${p.size ? `<span class="size">Size ${esc(p.size)}</span>` : ""}</p>
-        ${p.sold ? `<p class="sold-note">This piece has sold. ${sameBrand ? `See what's in from <a href="${brandLink(p.brand)}">${esc(p.brand)}</a>, or` : "We"} can look out for something similar: <a href="${S.instagram}">DM us</a> or <a href="mailto:${S.email}?subject=${encodeURIComponent("Looking for: " + p.title.split(",")[0])}">email</a>.</p>` : ""}
+        ${p.sold ? `<p class="sold-note">This piece has sold. ${sameBrand ? `See what's in from <a href="${brandLink(p.brand)}">${esc(p.brand)}</a>, or` : "We"} can look out for something similar: <a href="${S.instagram}">DM us</a> or <a href="mailto:${S.email}?subject=${encodeURIComponent("Looking for: " + p.title)}">email</a>.</p>` : ""}
         <div class="buy" id="buy">${buy} <a class="btn ghost" href="${S.instagram}">DM us</a>${navigator.share ? ` <button class="btn ghost" id="share" type="button">Share</button>` : ""}</div>
         ${p.sold ? "" : `<ul class="trust">
           <li>Checked by hand for authenticity</li>
@@ -247,7 +247,7 @@
       $("#basket").innerHTML = !basketOn ? `<p>Online basket coming soon. For now, use <b>Buy now</b> on each piece. <a href="shop.html">Back to the shop</a>.</p>`
         : !items.length ? `<p>Your basket is empty. <a href="shop.html">Have a look in the shop</a>.</p>${msg ? `<p class="form-note">${esc(msg)}</p>` : ""}`
         : `<ul class="basket-list">${items.map((p) => `<li><a href="${itemLink(p.slug)}"><img src="${sized(img(p), 200)}" alt=""></a>
-            <div><p class="label">${esc(p.brand)}</p><a class="name" href="${itemLink(p.slug)}">${esc(p.title.split(",")[0])}</a><p class="small">Size ${esc(p.size)}</p></div>
+            <div><p class="label">${esc(p.brand)}</p><a class="name" href="${itemLink(p.slug)}">${esc(p.title)}</a><p class="small">Size ${esc(p.size)}</p></div>
             <div class="end"><p class="price">${money(p.price)}</p><button class="link" data-rm="${p.slug}">Remove</button></div></li>`).join("")}</ul>
           <div class="basket-total"><div><span>Subtotal</span><span>${money(sub)}</span></div>
             <div><span>Delivery</span><span>£5 UK tracked, or free collection in store. Chosen at checkout.</span></div></div>

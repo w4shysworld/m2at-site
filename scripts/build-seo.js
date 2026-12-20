@@ -42,7 +42,7 @@ const brandCounts = LIVE.reduce((m, p) => ((m[p.brand] = (m[p.brand] || 0) + 1),
 const BRANDS = Object.keys(brandCounts).filter((b) => brandCounts[b] >= 2 && brandSlug(b));
 const card = (p) => `<a class="card" href="/item/${p.slug}">
       <div class="img"><img src="${sized(`images/products/${p.slug}/1.jpg`, 600)}" alt="${esc(p.title)}" loading="lazy" width="600" height="750">${p.sold ? '<span class="tag sold">Sold</span>' : ""}</div>
-      <p class="label brand">${esc(p.brand)}</p><p class="name">${esc(String(p.title).split(",")[0])}</p>
+      <p class="label brand">${esc(p.brand)}</p><p class="name">${esc(String(p.title))}</p>
       <p class="price">${p.sold ? "Sold" : money(p.price)}${p.size ? `<span class="size">${esc(p.size)}</span>` : ""}</p></a>`;
 const crumbs = (list) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: list.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 
@@ -126,7 +126,7 @@ const itemUrls = [];
 let made = 0;
 for (const p of P) {
   if (!p || !p.slug || !/^[a-z0-9-]+$/.test(p.slug)) { console.warn("Skipping product with a bad slug:", p && p.slug); continue; }
-  const name = String(p.title || "").split(",")[0];
+  const name = String(p.title || "");
   const url = `${BASE}/item/${p.slug}`;
   const n = Array.isArray(p.images) ? p.images.length : p.images || 1;
   const images = Array.from({ length: n }, (_, i) => abs(`images/products/${p.slug}/${i + 1}.jpg`));
