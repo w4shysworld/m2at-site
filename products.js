@@ -15,7 +15,8 @@ window.SITE = {
   basket: false,   // true turns on the shopping basket for everyone. Test first in your own browser with m2at.co.uk/shop.html?basket=on
   homeImage: "images/products/cp-goggle-jacket-1992/1.jpg",  // the big home page photo. Swap for a lifestyle or shop photo, e.g. "images/home.jpg"
   banner: "Taking orders for Christmas until 19 December",  // strip across the top of every page. Set to "" to turn it off
-  bannerUntil: "2026-12-19"  // the banner hides itself after this date
+  bannerUntil: "2026-12-19",  // the banner hides itself after this date
+  visitorCounter: ""  // Cloudflare Web Analytics token, 32 letters and numbers. Leave "" to keep the visitor counter off
 };
 
 /* ---------------------------------------------------------

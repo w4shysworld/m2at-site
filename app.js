@@ -21,6 +21,15 @@
     document.body.prepend(b);
   }
 
+  // visitor counter: Cloudflare Web Analytics, no cookies. Only runs on the real shop, once a token is set in products.js
+  if (/^[a-f0-9]{32}$/i.test(S.visitorCounter || "") && /^(www\.)?m2at\.co\.uk$/.test(location.hostname)) {
+    const c = document.createElement("script");
+    c.type = "module";
+    c.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    c.setAttribute("data-cf-beacon", JSON.stringify({ token: S.visitorCounter }));
+    document.body.append(c);
+  }
+
   // shared header + footer
   let page = document.body.dataset.page;
   const wantSold = new URLSearchParams(location.search).get("view") === "sold" || location.hash === "#sold";
