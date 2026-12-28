@@ -144,7 +144,7 @@ window.PRODUCTS = [
     condition: "Good used condition. Soft washed-in colour, with light fuzzing on the badge edges.",
     description: "Garment-dyed cotton crew in bright royal blue, with the compass badge on its original buttons. Certilogo tagged.",
     stripeLink: "https://buy.stripe.com/7sYeVc8tGaPBcbr1iP8ww03",
-    sold: false,
+    sold: true,
     images: 5
   },
   {
